@@ -1,12 +1,35 @@
 const express = require("express");
+require("dotenv").config();
+const errorMiddleware = require("./middlewares/errorMiddleware");
+
+const connectDB = require("./config/db");
 
 const app = express();
 
-const port = 3000;
+//middlewares
+app.use(express.json());
+
+const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
-  res.send("Cafe ordering api is running");
+  res.send("Café Ordering API is running");
 });
-app.listen(port, () => {
-  console.log(`app is listening on port ${port}`);
-});
+
+app.use(errorMiddleware);
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`App is listening on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error(
+      "Failed to start the server due to database connection error",
+      error,
+    );
+  }
+};
+
+startServer();
