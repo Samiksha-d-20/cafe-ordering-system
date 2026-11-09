@@ -1,6 +1,8 @@
 const express = require("express");
 require("dotenv").config();
 const errorMiddleware = require("./middlewares/errorMiddleware");
+const categoryRoutes = require("./routes/categoryRoutes");
+const productRoutes = require("./routes/productRoutes");
 
 const connectDB = require("./config/db");
 
@@ -14,6 +16,9 @@ const PORT = process.env.PORT || 3000;
 app.get("/", (req, res) => {
   res.send("Café Ordering API is running");
 });
+
+app.use("/api/categories", categoryRoutes);
+app.use("/api/products", productRoutes);
 
 app.use(errorMiddleware);
 
